@@ -13,7 +13,7 @@ const allArticles = articles.sort((a, b) =>
 );
 const featuredArticles = allArticles.filter((a) => a.featuredImage).slice(0, 3);
 const featuredSlugs = new Set(featuredArticles.map((a) => a.slug));
-const latestArticles = allArticles.filter((a) => !featuredSlugs.has(a.slug)).slice(0, 9);
+const latestArticles = allArticles.filter((a) => !featuredSlugs.has(a.slug)).slice(0, 18);
 
 const categoryCounts = new Map<string, number>();
 articles.forEach((a) => {
