@@ -371,20 +371,6 @@ section > h2 { margin-bottom: 0.5rem; }
   border-radius: 2px;
 }
 
-.buy-btn {
-  background: var(--color-accent) !important;
-  color: #fff !important;
-  padding: 0.45rem 0.95rem !important;
-  border-radius: 999px !important;
-  font-weight: 600 !important;
-  font-size: 0.82rem !important;
-  text-decoration: none !important;
-}
-.buy-btn:hover {
-  background: var(--color-accent-hover) !important;
-  color: #fff !important;
-}
-
 /* Footer */
 .site-footer {
   background: #1c2a22;
@@ -944,7 +930,6 @@ a:focus-visible, button:focus-visible {
     font-size: 1.02rem;
   }
   .site-nav a.active::after { display: none; }
-  .site-nav .buy-btn { text-align: center; margin-top: 0.5rem; }
   .site-search {
     max-width: none;
     margin-left: 0;
