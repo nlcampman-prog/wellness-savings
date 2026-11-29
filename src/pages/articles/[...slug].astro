@@ -76,7 +76,7 @@ function categoryHref(label: string) {
       </header>
       {heroImage && (
         <figure class:list={["article-hero", featuredImageClass && `article-hero--${featuredImageClass}`]}>
-          <img src={heroImage} alt={featuredImageAlt || ''} />
+          <img src={heroImage} alt={featuredImageAlt || title} />
         </figure>
       )}
       <div class="disclosure"><strong>Affiliate Disclosure:</strong> Some links on this page are affiliate links. If you purchase through them, we may earn a commission at no extra cost to you. We only recommend products we have tested and trust.</div>

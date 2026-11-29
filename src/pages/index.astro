@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import { getMomModePosts } from '../lib/wordpress';
+import { existingPublicImage } from '../lib/public-image';
 
 const articles = Object.entries(import.meta.glob('../content/articles/*.mdx', { eager: true }))
   .map(([path, mod]: [string, any]) => ({
@@ -11,7 +12,13 @@ const articles = Object.entries(import.meta.glob('../content/articles/*.mdx', { 
 const allArticles = articles.sort((a, b) =>
   new Date(b.pubDate || b.date || 0).getTime() - new Date(a.pubDate || a.date || 0).getTime()
 );
-const featuredArticles = allArticles.filter((a) => a.featuredImage).slice(0, 3);
+const heroImage = '/images/nickie-iced-coffee.jpg';
+const featuredArticles = allArticles
+  .filter((a) => {
+    const image = existingPublicImage(a.featuredImage);
+    return image && image !== heroImage;
+  })
+  .slice(0, 3);
 const featuredSlugs = new Set(featuredArticles.map((a) => a.slug));
 const latestArticles = allArticles.filter((a) => !featuredSlugs.has(a.slug)).slice(0, 18);
 
@@ -26,8 +33,8 @@ const momModePosts = await getMomModePosts(3);
 ---
 
 <BaseLayout
-  title="Wellness Savings"
-  description="Save on premium supplements, organic coffee, natural skincare, and wellness products. Daily deals and exclusive discount codes."
+  title="Supplement Reviews and Discount Codes"
+  description="Mom-tested supplement reviews and working discount codes for protein, collagen, coffee, skincare, and family gear."
   type="website"
 >
   <section class="hero">
@@ -42,7 +49,7 @@ const momModePosts = await getMomModePosts(3);
         </div>
       </div>
       <a class="hero-photo" href="/about/">
-        <img src="/images/nickie-iced-coffee.jpg" alt="Nichole in her kitchen" width="640" height="800" />
+        <img src="/images/nickie-iced-coffee.jpg" alt="Nichole in her kitchen with an iced coffee" width="640" height="800" />
         <span>Nichole · mom of five</span>
       </a>
     </div>
