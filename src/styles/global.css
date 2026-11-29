@@ -526,20 +526,12 @@ section > h2 { margin-bottom: 0.5rem; }
   background: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
 }
-.trust-row {
-  display: flex;
-  justify-content: center;
-  gap: 1.5rem;
-  padding: 0.55rem 1.5rem;
-}
-.trust-row div { text-align: center; }
-.trust-row strong {
-  display: block;
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+.trust-line {
+  margin: 0;
+  padding: 0.7rem 1.5rem;
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.45;
   color: var(--color-text-secondary);
 }
 
@@ -908,7 +900,7 @@ a:focus-visible, button:focus-visible {
 
 @media (max-width: 900px) {
   .footer-grid { grid-template-columns: 1fr 1fr; }
-  .trust-row { gap: 0.85rem; padding: 0.5rem 1rem; }
+  .trust-line { padding: 0.65rem 1.15rem; font-size: 0.9rem; }
   .nav-toggle { display: flex; }
   .site-nav {
     display: none;
