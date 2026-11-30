@@ -1,4 +1,6 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 export interface Props {
   title: string;
   description: string;
@@ -16,7 +18,8 @@ const excerpt = (description || '').trim();
 const isExternal = /^https?:\/\//.test(url);
 const categoryUrl = categoryHref || (category ? `/categories/${category.toLowerCase().replace(/\s+/g, '-')}/` : undefined);
 const media = (image || '').trim().replace(/^['"]|['"]$/g, '');
-const showMedia = media.startsWith('/') || media.startsWith('http');
+const localFile = media.startsWith('/') && fs.existsSync(path.join(process.cwd(), 'public', media.replace(/^\//, '')));
+const showMedia = media.startsWith('http') || localFile;
 const linkAttrs = isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 ---
 <article class:list={['card', showMedia && 'card--media']}>

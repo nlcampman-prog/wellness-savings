@@ -1,7 +1,15 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import { getMomModePosts } from '../lib/wordpress';
+
+function publicImage(src?: string) {
+  if (!src || !src.startsWith('/')) return '';
+  const file = path.join(process.cwd(), 'public', src.replace(/^\//, ''));
+  return fs.existsSync(file) ? src : '';
+}
 
 const articles = Object.entries(import.meta.glob('../content/articles/*.mdx', { eager: true }))
   .map(([path, mod]: [string, any]) => ({
@@ -11,7 +19,7 @@ const articles = Object.entries(import.meta.glob('../content/articles/*.mdx', { 
 const allArticles = articles.sort((a, b) =>
   new Date(b.pubDate || b.date || 0).getTime() - new Date(a.pubDate || a.date || 0).getTime()
 );
-const featuredArticles = allArticles.filter((a) => a.featuredImage).slice(0, 3);
+const featuredArticles = allArticles.filter((a) => publicImage(a.featuredImage)).slice(0, 3);
 const featuredSlugs = new Set(featuredArticles.map((a) => a.slug));
 const latestArticles = allArticles.filter((a) => !featuredSlugs.has(a.slug)).slice(0, 18);
 
@@ -26,35 +34,43 @@ const momModePosts = await getMomModePosts(3);
 ---
 
 <BaseLayout
-  title="Wellness Savings"
-  description="Save on premium supplements, organic coffee, natural skincare, and wellness products. Daily deals and exclusive discount codes."
+  title="Supplement Reviews and Discount Codes"
+  description="Reviews of protein, coffee, skincare, and the discount codes that still work at checkout."
   type="website"
 >
   <section class="hero">
     <div class="hero-inner container">
       <div class="hero-copy">
-        <p class="hero-kicker">Mom of five</p>
         <h1>Reviews and the codes that work</h1>
-        <p>Supplements, coffee, skincare, and family gear. No hype.</p>
+        <p>Protein, coffee, skincare, and the price that is actually in the cart.</p>
         <div class="hero-actions">
           <a class="aff-btn" href="/categories/">Read reviews</a>
           <a class="btn-secondary" href="/coupons/">Coupon codes</a>
         </div>
       </div>
-      <a class="hero-photo" href="/about/">
-        <img src="/images/nickie-iced-coffee.jpg" alt="Nichole in her kitchen" width="640" height="800" />
-        <span>Nichole · mom of five</span>
-      </a>
+      <figure class="hero-photo">
+        <img src="/images/nichole-kitchen-counter.webp" alt="Nichole at her kitchen counter with a glass of water, supplement bottles, and a mug" width="1024" height="819" />
+      </figure>
     </div>
   </section>
 
-  <div class="trust-bar">
-    <div class="container trust-row">
-      <div><strong>Real codes</strong></div>
-      <div><strong>Mom-tested</strong></div>
-      <div><strong>Always disclosed</strong></div>
-    </div>
-  </div>
+  <section class="life-row container" aria-label="From the house">
+    <a class="life-card" href="/articles/equip-foods-discount-code-2026/">
+      <img src="/images/nichole-equip-coffee.webp" alt="Nichole pressing a French press beside a bag of Equip Clean Coffee" width="936" height="995" />
+      <span>Equip coffee</span>
+      <small>MOM247 is 20% off</small>
+    </a>
+    <a class="life-card" href="/articles/protein-101-how-much-do-women-actually-need/">
+      <img src="/images/nichole-smoothie.webp" alt="Nichole adding greens to a blender in her kitchen" width="1024" height="819" />
+      <span>When the blender comes out</span>
+      <small>Protein, in grams</small>
+    </a>
+    <a class="life-card" href="/articles/wellness-gifts-for-women/">
+      <img src="/images/nichole-living-room.webp" alt="Nichole on the couch with a laptop" width="468" height="1024" />
+      <span>Gifts that get used</span>
+      <small>A practical list for 2026</small>
+    </a>
+  </section>
 
   <div class="container">
     <section class="category-strip">
@@ -65,7 +81,7 @@ const momModePosts = await getMomModePosts(3);
       <div class="chip-row">
         {topCategories.map(([name, count]) => (
           <a class="chip" href={`/categories/${name.toLowerCase().replace(/\s+/g, '-')}/`}>
-            {name} <em>{count}</em>
+            {name.replace(/-/g, ' ')} <em>{count}</em>
           </a>
         ))}
       </div>
@@ -74,11 +90,11 @@ const momModePosts = await getMomModePosts(3);
     {featuredArticles.length > 0 && (
       <section>
         <div class="section-heading">
-          <h2>Featured deals</h2>
+          <h2>Worth opening</h2>
         </div>
         <div class="card-grid">
           {featuredArticles.map((article: any) => (
-            <ArticleCard title={article.title} description={article.metaDescription || article.description} url={`/articles/${article.slug}/`} category={article.category} date={article.pubDate || article.date} image={article.featuredImage} />
+            <ArticleCard title={article.title} description={article.metaDescription || article.description} url={`/articles/${article.slug}/`} category={article.category} date={article.pubDate || article.date} image={publicImage(article.featuredImage)} />
           ))}
         </div>
       </section>
@@ -86,12 +102,12 @@ const momModePosts = await getMomModePosts(3);
 
     <section>
       <div class="section-heading">
-        <h2>Latest deals &amp; reviews</h2>
+        <h2>New on the site</h2>
         <a href="/categories/">Browse the archive</a>
       </div>
       <div class="card-grid">
         {latestArticles.map((article: any) => (
-          <ArticleCard title={article.title} description={article.metaDescription || article.description} url={`/articles/${article.slug}/`} category={article.category} date={article.pubDate || article.date} image={article.featuredImage} />
+          <ArticleCard title={article.title} description={article.metaDescription || article.description} url={`/articles/${article.slug}/`} category={article.category} date={article.pubDate || article.date}               image={publicImage(article.featuredImage)} />
         ))}
       </div>
     </section>
