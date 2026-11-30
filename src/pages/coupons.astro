@@ -33,7 +33,15 @@ const articles = Object.entries(import.meta.glob('../content/articles/*.mdx', { 
 
 function findArticleSlug(brand: string): string {
   const lower = brand.toLowerCase();
-  const matches = articles.filter((a) => a.title.includes(lower));
+  let matches = articles.filter((a) => a.title.includes(lower));
+  if (matches.length === 0) {
+    const head = lower.split(/\s+/)[0];
+    if (head.length >= 4) {
+      const loose = articles.filter((a) => a.title.startsWith(head));
+      const codePages = loose.filter((a) => /discount|coupon|code/.test(a.slug));
+      matches = codePages.length ? codePages : loose.length === 1 ? loose : [];
+    }
+  }
   const codePage = matches.find((a) => /discount|coupon|code/.test(a.slug));
   const lead = matches.find((a) => a.title.startsWith(lower));
   return codePage?.slug || lead?.slug || matches[0]?.slug || '';
