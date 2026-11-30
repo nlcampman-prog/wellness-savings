@@ -31,7 +31,10 @@
     { "brand": "Comfrt", "code": "NICHOLE146", "discount": "15% OFF", "url": "https://comfrt.com/NICHOLE146", "category": "Wellness", "description": "Weighted hoodies and loungewear. Code NICHOLE146." },
     { "brand": "Organifi", "code": "FRIEND-DJG789Q", "discount": "10% OFF", "url": "https://organifi.refr.cc/default/u/nicholesible", "category": "Supplements", "description": "Superfood powders. Code FRIEND-DJG789Q." },
     { "brand": "DRMTLGY", "code": "Link", "discount": "10% OFF", "url": "https://get.aspr.app/SH1bw7", "category": "Skincare", "description": "Medical-grade skincare. 10% off is applied through this link." },
-    { "brand": "Thrive Market", "code": "Link", "discount": "40% OFF first order", "url": "http://thrv.me/aNMayY", "category": "Wellness", "description": "Organic groceries and wellness staples. First-order savings are applied through this link." }
+    { "brand": "Thrive Market", "code": "Link", "discount": "40% OFF first order", "url": "http://thrv.me/aNMayY", "category": "Wellness", "description": "Organic groceries and wellness staples. First-order savings are applied through this link." },
+    { "brand": "Life Blud", "code": "MOM247", "discount": "25% OFF", "url": "https://lifeblud.co/mom247", "category": "Supplements", "description": "25% off the whole order, subscription or one-time. Code MOM247. This is not the Equip or Cowboy code." },
+    { "brand": "Comfy Couples", "code": "UNCONVENTIONALSAHM", "discount": "10% OFF Dual Topper", "url": "https://comfycouples.com/UNCONVENTIONALSAHM", "category": "Sleep", "description": "10% off the Dual Topper Bundle. Queen or king, two firmness inserts in one topper." },
+    { "brand": "Jolie", "code": "Link", "discount": "Affiliate link", "url": "https://jolieskinco.com/UNCONVENTIONALSAHM", "category": "Home", "description": "Filtered showerhead. No code to type. Shop through this link. A house of three or more replaces the filter every 30 days." }
   ],
   "fitsupdeals": [
     { "brand": "Beam Organics", "code": "Link", "discount": "43% OFF", "url": "https://beamorganics.sjv.io/B0bvd0", "category": "Recovery", "description": "Glow collagen and protein. No code — 43% off is applied through this link." },

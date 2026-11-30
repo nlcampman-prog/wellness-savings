@@ -23,23 +23,20 @@ coupons.forEach(c => {
 });
 const categories = Object.keys(grouped).sort();
 
-// Load articles to match brands to reviews
-const articles = Object.values(import.meta.glob('../content/articles/*.mdx', { eager: true }));
-const articleMap = {};
-articles.forEach((a: any) => {
-  const title = a.frontmatter?.title || '';
-  const slug = a.url?.split('/').pop()?.replace('.mdx', '') || '';
-  articleMap[title.toLowerCase()] = slug;
-});
+// Content modules do not set a.url. The file path is the slug.
+const articles = Object.entries(import.meta.glob('../content/articles/*.mdx', { eager: true }))
+  .map(([path, mod]: [string, any]) => ({
+    title: (mod.frontmatter?.title || '').toLowerCase(),
+    slug: mod.frontmatter?.slug || path.split('/').pop()?.replace('.mdx', '') || '',
+  }))
+  .filter((a) => a.title && a.slug);
 
 function findArticleSlug(brand: string): string {
   const lower = brand.toLowerCase();
-  for (const [title, slug] of Object.entries(articleMap)) {
-    if (title.includes(lower) || (lower.includes(title.split(' — ')[0]?.toLowerCase() || ''))) {
-      return slug as string;
-    }
-  }
-  return '';
+  const matches = articles.filter((a) => a.title.includes(lower));
+  const codePage = matches.find((a) => /discount|coupon|code/.test(a.slug));
+  const lead = matches.find((a) => a.title.startsWith(lower));
+  return codePage?.slug || lead?.slug || matches[0]?.slug || '';
 }
 ---
 
@@ -62,7 +59,7 @@ function findArticleSlug(brand: string): string {
                 <h3 class="card-title" style="font-size:1.2rem;margin-bottom:0.25rem;">{coupon.brand}</h3>
                 <div style="font-size:1.1rem;font-weight:800;color:var(--color-primary);margin-bottom:0.5rem;">{coupon.discount}</div>
                 {!['Link', 'Code'].includes(coupon.code) && (
-                <div class="coupon-code" onclick="navigator.clipboard.writeText('{coupon.code}');this.textContent='✓ Copied!'" title="Click to copy">
+                <div class="coupon-code" onclick={`navigator.clipboard.writeText(${JSON.stringify(coupon.code)});this.textContent='✓ Copied!'`} title="Click to copy">
                   {coupon.code}
                 </div>
                 )}
