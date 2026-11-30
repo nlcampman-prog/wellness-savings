@@ -21,7 +21,39 @@ coupons.forEach(c => {
   if (!grouped[c.category]) grouped[c.category] = [];
   grouped[c.category].push(c);
 });
-const categories = Object.keys(grouped).sort();
+// Supplements and protein first. Kids, baby, and fashion last.
+// Anything new lands in the middle, ahead of that tail.
+const categoryLead = [
+  'Supplements',
+  'Protein',
+  'Greens',
+  'Natural Remedies',
+  'Peptides',
+  'Coffee & Coffee Alternatives',
+  'Hydration',
+  'Wellness',
+  'Weight Management',
+];
+const categoryTail = [
+  'Activewear',
+  'Maternity',
+  'Fertility',
+  'Baby Food',
+  'Baby Sleep',
+  'Baby Gear',
+  'Kids Fashion',
+];
+const categories = Object.keys(grouped).sort((a, b) => {
+  const rank = (name) => {
+    const lead = categoryLead.indexOf(name);
+    if (lead !== -1) return lead;
+    const tail = categoryTail.indexOf(name);
+    if (tail !== -1) return 200 + tail;
+    return 100;
+  };
+  const diff = rank(a) - rank(b);
+  return diff !== 0 ? diff : a.localeCompare(b);
+});
 
 // Content modules do not set a.url. The file path is the slug.
 const articles = Object.entries(import.meta.glob('../content/articles/*.mdx', { eager: true }))
