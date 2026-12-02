@@ -36,7 +36,8 @@
     { "brand": "Life Blud", "code": "MOM247", "discount": "25% OFF", "url": "https://lifeblud.co/mom247", "category": "Supplements", "description": "25% off the whole order, subscription or one-time. Code MOM247. This is not the Equip or Cowboy code." },
     { "brand": "Comfy Couples", "code": "UNCONVENTIONALSAHM", "discount": "10% OFF Dual Topper", "url": "https://comfycouples.com/UNCONVENTIONALSAHM", "category": "Sleep", "description": "10% off the Dual Topper Bundle. Queen or king, two firmness inserts in one topper." },
     { "brand": "Jolie", "code": "Link", "discount": "Affiliate link", "url": "https://jolieskinco.com/UNCONVENTIONALSAHM", "category": "Home", "description": "Filtered showerhead. No code to type. Shop through this link. A house of three or more replaces the filter every 30 days." },
-    { "brand": "Touchstone Essentials", "code": "Link", "discount": "Shop link", "url": "https://mommode247.thegoodinside.com/", "category": "Supplements", "description": "Zeolite, greens, and plant protein. No code on the product sheets. Shop through this link." }
+    { "brand": "Touchstone Essentials", "code": "Link", "discount": "Shop link", "url": "https://mommode247.thegoodinside.com/", "category": "Supplements", "description": "Zeolite, greens, and plant protein. No code on the product sheets. Shop through this link." },
+    { "brand": "Brick LLC", "code": "NICHOLE66040", "discount": "Shop link", "url": "https://www.getbrick.com/NICHOLE66040", "category": "Focus", "description": "Physical phone blocker. The link applies NICHOLE66040 at checkout. No percent is printed for this code." }
   ],
   "fitsupdeals": [
     { "brand": "Beam Organics", "code": "Link", "discount": "43% OFF", "url": "https://beamorganics.sjv.io/B0bvd0", "category": "Recovery", "description": "Glow collagen and protein. No code — 43% off is applied through this link." },
