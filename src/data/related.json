@@ -6536,5 +6536,33 @@
       "featuredImage": "",
       "date": "2026-11-30"
     }
+  ],
+  "neu-pilates-teacher-training": [
+    {
+      "slug": "28-pilates-reformer-board",
+      "title": "28 Pilates: the reformer board link",
+      "featuredImage": "",
+      "date": "2026-12-02"
+    },
+    {
+      "slug": "best-home-pilates-reformer-2026",
+      "title": "5 Best Home Pilates Reformers 2026: Bring the Studio to Your Living Room",
+      "featuredImage": "",
+      "date": "2026-09-13"
+    }
+  ],
+  "28-pilates-reformer-board": [
+    {
+      "slug": "neu-pilates-teacher-training",
+      "title": "Neu Pilates: online teacher training, and code CYBERWEEK20",
+      "featuredImage": "",
+      "date": "2026-12-02"
+    },
+    {
+      "slug": "best-home-pilates-reformer-2026",
+      "title": "5 Best Home Pilates Reformers 2026: Bring the Studio to Your Living Room",
+      "featuredImage": "",
+      "date": "2026-09-13"
+    }
   ]
 }
