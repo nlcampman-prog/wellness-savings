@@ -75,7 +75,8 @@ function findArticleSlug(brand: string): string {
     }
   }
   const codePage = matches.find((a) => /discount|coupon|code/.test(a.slug));
-  const lead = matches.find((a) => a.title.startsWith(lower));
+  const leads = matches.filter((a) => a.title.startsWith(lower) && !a.slug.includes('ambassador'));
+  const lead = leads[0] || matches.find((a) => a.title.startsWith(lower));
   return codePage?.slug || lead?.slug || matches[0]?.slug || '';
 }
 ---

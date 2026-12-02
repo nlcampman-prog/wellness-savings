@@ -1,6 +1,16 @@
 {
   "redirects": [
     {
+      "source": "/articles/touchstone-essentials-servings",
+      "destination": "/articles/touchstone-essentials-detox/",
+      "permanent": true
+    },
+    {
+      "source": "/articles/touchstone-essentials-servings/",
+      "destination": "/articles/touchstone-essentials-detox/",
+      "permanent": true
+    },
+    {
       "source": "/articles/trimi-glp1-review-2026",
       "destination": "/articles/trimi-glp1-natural-alternative-review-2026/",
       "permanent": true
