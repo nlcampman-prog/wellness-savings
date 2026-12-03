@@ -104,6 +104,13 @@ const suggestions = ['protein', 'twins', 'magnesium', 'stroller', 'Flourish', 'E
     }[char]));
   }
 
+  function cardMore(title) {
+    const label = title || '';
+    if (/\breview\b/i.test(label)) return 'Read review';
+    if (/\b(discount|coupon|code)\b|%\s*off/i.test(label)) return 'See the code';
+    return 'Read the guide';
+  }
+
   function articleCard(item) {
     const date = item.date
       ? `<div class="card-meta"><time datetime="${escapeHtml(item.date)}">${new Date(item.date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</time></div>`
@@ -115,7 +122,7 @@ const suggestions = ['protein', 'twins', 'magnesium', 'stroller', 'Flourish', 'E
       <div class="card-top">${category}${date}</div>
       <h2 class="card-title"><a href="${item.url}">${escapeHtml(item.title)}</a></h2>
       ${item.description ? `<p class="card-excerpt">${escapeHtml(item.description)}</p>` : ''}
-      <a class="card-more" href="${item.url}">Read review</a>
+      <a class="card-more" href="${item.url}">${cardMore(item.title)}</a>
     </article>`;
   }
 

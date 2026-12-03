@@ -21,12 +21,12 @@ const matchingArticles = articles
 const categoryName = matchingArticles[0]?.category || slug;
 ---
 
-<BaseLayout title={`${categoryName} Deals & Discount Codes`} description={`Browse the best ${categoryName.toLowerCase()} deals and discount codes. Save on top wellness products.`}>
+<BaseLayout title={categoryName} description={`Browse ${categoryName} guides and discount codes.`}>
   <div class="container">
     <div class="category-header">
       <a href="/categories/" class="card-category" style="margin-bottom: 0.5rem; display: inline-block;">All Categories</a>
       <h1>{categoryName}</h1>
-      <p>{matchingArticles.length} deal{matchingArticles.length !== 1 ? 's' : ''}</p>
+      <p>{matchingArticles.length} article{matchingArticles.length !== 1 ? 's' : ''}</p>
     </div>
     {matchingArticles.length > 0 ? (
       <div class="card-grid">
