@@ -17,6 +17,13 @@ const { title, description, url, category, categoryHref, date, moreLabel, image,
 const excerpt = (description || '').trim();
 const isExternal = /^https?:\/\//.test(url);
 const categoryUrl = categoryHref || (category ? `/categories/${category.toLowerCase().replace(/\s+/g, '-')}/` : undefined);
+function cardLabel(label: string) {
+  if (moreLabel) return moreLabel;
+  if (isExternal) return 'Read on Mom Mode';
+  if (/\breview\b/i.test(label)) return 'Read review';
+  if (/\b(discount|coupon|code)\b|%\s*off/i.test(label)) return 'See the code';
+  return 'Read the guide';
+}
 const media = (image || '').trim().replace(/^['"]|['"]$/g, '');
 const localFile = media.startsWith('/') && fs.existsSync(path.join(process.cwd(), 'public', media.replace(/^\//, '')));
 const showMedia = media.startsWith('http') || localFile;
@@ -37,6 +44,6 @@ const linkAttrs = isExternal ? { target: '_blank', rel: 'noopener noreferrer' } 
       <a href={url} {...linkAttrs}>{title}</a>
     </h2>
     {excerpt && <p class="card-excerpt">{excerpt}</p>}
-    <a class="card-more" href={url} {...linkAttrs}>{moreLabel || (isExternal ? 'Read on Mom Mode' : 'Read review')}</a>
+    <a class="card-more" href={url} {...linkAttrs}>{cardLabel(title)}</a>
   </div>
 </article>

@@ -10,11 +10,11 @@ articles.forEach((a: any) => {
 const categories = Array.from(categoryMap.entries()).sort((a, b) => b[1] - a[1]);
 ---
 
-<BaseLayout title="Categories" description="Browse wellness deals by category. Find discount codes for supplements, coffee, skincare, and more.">
+<BaseLayout title="Categories" description="Browse guides and discount codes by category: fitness, family, supplements, wellness, beauty, and deals.">
   <div class="container">
     <div class="category-header">
       <h1>Browse by category</h1>
-      <p>Deals and reviews grouped the way you’d actually shop — fitness, family, supplements, and more.</p>
+      <p>Six categories: fitness, family, wellness, supplements, deals, and beauty.</p>
     </div>
     <div class="card-grid">
       {categories.map(([name, count]) => {
@@ -23,7 +23,7 @@ const categories = Array.from(categoryMap.entries()).sort((a, b) => b[1] - a[1])
           <a href={`/categories/${slug}/`} class="card" style="text-decoration: none; color: inherit;">
             <span class="card-category">{name}</span>
             <h2 class="card-title" style="margin-top: 0.5rem;">{name}</h2>
-            <p class="card-meta">{count} deal{count !== 1 ? 's' : ''}</p>
+            <p class="card-meta">{count} article{count !== 1 ? 's' : ''}</p>
           </a>
         );
       })}
