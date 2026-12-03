@@ -6586,5 +6586,19 @@
       "featuredImage": "",
       "date": "2026-09-08"
     }
+  ],
+  "gainful-protein-discount": [
+    {
+      "slug": "protein-101-how-much-do-women-actually-need",
+      "title": "Protein 101: How Much Do Women Actually Need?",
+      "featuredImage": "",
+      "date": "2026-07-09"
+    },
+    {
+      "slug": "creatine-for-women-2026-moms-fitness-stack",
+      "title": "Creatine for Women 2026: Why Moms Are Adding It to Their Fitness Stack",
+      "featuredImage": "/images/creatine-for-women-2026-moms-fitness-stack.jpg",
+      "date": "2026-07-20"
+    }
   ]
 }
