@@ -59,11 +59,12 @@ const categories = Object.keys(grouped).sort((a, b) => {
 const articles = Object.entries(import.meta.glob('../content/articles/*.mdx', { eager: true }))
   .map(([path, mod]: [string, any]) => ({
     title: (mod.frontmatter?.title || '').toLowerCase(),
+    display: mod.frontmatter?.title || '',
     slug: mod.frontmatter?.slug || path.split('/').pop()?.replace('.mdx', '') || '',
   }))
   .filter((a) => a.title && a.slug);
 
-function findArticleSlug(brand: string): string {
+function findArticle(brand: string) {
   const lower = brand.toLowerCase();
   let matches = articles.filter((a) => a.title.includes(lower));
   if (matches.length === 0) {
@@ -77,7 +78,13 @@ function findArticleSlug(brand: string): string {
   const codePage = matches.find((a) => /discount|coupon|code/.test(a.slug));
   const leads = matches.filter((a) => a.title.startsWith(lower) && !a.slug.includes('ambassador'));
   const lead = leads[0] || matches.find((a) => a.title.startsWith(lower));
-  return codePage?.slug || lead?.slug || matches[0]?.slug || '';
+  return codePage || lead || matches[0] || null;
+}
+
+function articleLinkLabel(title: string) {
+  if (/\breview\b/i.test(title)) return 'Read review';
+  if (/\b(discount|coupon|code)\b|%\s*off/i.test(title)) return 'See the code';
+  return 'Read the guide';
 }
 ---
 
@@ -93,7 +100,8 @@ function findArticleSlug(brand: string): string {
         <h2 style="margin-top:1.5rem;">{cat}</h2>
         <div class="card-grid">
           {grouped[cat].map(coupon => {
-            const slug = findArticleSlug(coupon.brand);
+            const article = findArticle(coupon.brand);
+            const slug = article?.slug || '';
             return (
               <div class="card" id={couponAnchor(coupon.brand, coupon.code)} style="display:flex;flex-direction:column;">
                 <span class="card-category">{coupon.category}</span>
@@ -107,7 +115,7 @@ function findArticleSlug(brand: string): string {
                 <p class="card-excerpt" style="flex:1;">{coupon.description}</p>
                 <div style="display:flex;gap:0.5rem;margin-top:0.75rem;flex-wrap:wrap;">
                   <a href={coupon.url} class="aff-btn" rel="sponsored noopener noreferrer" target="_blank" style="flex:1;text-align:center;">Shop Now →</a>
-                  {slug && <a href={`/articles/${slug}/`} style="font-size:0.85rem;padding:0.5rem 1rem;border:1px solid var(--color-border);border-radius:var(--radius-sm);text-decoration:none;display:inline-flex;align-items:center;">Read Review →</a>}
+                  {slug && <a href={`/articles/${slug}/`} style="font-size:0.85rem;padding:0.5rem 1rem;border:1px solid var(--color-border);border-radius:var(--radius-sm);text-decoration:none;display:inline-flex;align-items:center;">{articleLinkLabel(article?.display || '')} →</a>}
                 </div>
               </div>
             );
