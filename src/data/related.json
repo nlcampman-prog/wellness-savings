@@ -6301,6 +6301,12 @@
   ],
   "glyphosate-free-collagen-perfect-supplements": [
     {
+      "slug": "perfect-supplements-promo-code",
+      "title": "Perfect Supplements promo code",
+      "featuredImage": "",
+      "date": "2026-12-08"
+    },
+    {
       "slug": "frugal-protein-strategy",
       "title": "The Frugal Protein Strategy: 5 Affordable Whole Food Protein Supplements With More Protein Than Expensive Supplements",
       "featuredImage": "",
@@ -6613,6 +6619,34 @@
       "title": "Creatine for Women 2026: Why Moms Are Adding It to Their Fitness Stack",
       "featuredImage": "/images/creatine-for-women-2026-moms-fitness-stack.jpg",
       "date": "2026-07-20"
+    }
+  ],
+  "morningside-naturals-woodroot": [
+    {
+      "slug": "how-to-reduce-bloating-after-eating",
+      "title": "How to Ease Bloating After You Eat",
+      "featuredImage": "",
+      "date": "2026-11-28"
+    },
+    {
+      "slug": "ashwagandha-for-women-benefits-best-supplements-2026",
+      "title": "Ashwagandha for Women: Benefits & Best Supplements 2026",
+      "featuredImage": "/images/ashwagandha-women-2026.jpg",
+      "date": "2026-07-02"
+    }
+  ],
+  "perfect-supplements-promo-code": [
+    {
+      "slug": "glyphosate-free-collagen-perfect-supplements",
+      "title": "Glyphosate Residue Free Collagen: What Perfect Supplements Tested",
+      "featuredImage": "",
+      "date": "2026-11-29"
+    },
+    {
+      "slug": "best-collagen-for-women-over-35-2026",
+      "title": "Age-Proof Your Body: The Best Collagen Peptides for Women Over 35 in 2026",
+      "featuredImage": "",
+      "date": "2026-09-08"
     }
   ]
 }
