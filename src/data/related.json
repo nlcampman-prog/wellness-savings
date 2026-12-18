@@ -6537,6 +6537,12 @@
   ],
   "bones-coffee-discount": [
     {
+      "slug": "bones-coffee-flavored-morning",
+      "title": "Bones Coffee: the flavored cup that replaced a boring pot",
+      "featuredImage": "",
+      "date": "2026-12-18"
+    },
+    {
       "slug": "ryze-discount-code-2026",
       "title": "Ryze Mushroom Coffee Discount Code 2026: Save 15% (Verified)",
       "featuredImage": "",
@@ -6647,6 +6653,66 @@
       "title": "Age-Proof Your Body: The Best Collagen Peptides for Women Over 35 in 2026",
       "featuredImage": "",
       "date": "2026-09-08"
+    }
+  ],
+  "gifts-for-her-birthday-valentines-christmas": [
+    {
+      "slug": "wellness-gifts-for-women",
+      "title": "15 Wellness Gifts for Women: Practical Ideas for 2026",
+      "featuredImage": "",
+      "date": "2026-11-30"
+    },
+    {
+      "slug": "derma-botanica-retinol",
+      "title": "Derma Botanica: retinol for skin that gets angry",
+      "featuredImage": "",
+      "date": "2026-12-18"
+    }
+  ],
+  "bones-coffee-flavored-morning": [
+    {
+      "slug": "bones-coffee-discount",
+      "title": "Bones Coffee Discount Code",
+      "featuredImage": "",
+      "date": "2026-12-02"
+    },
+    {
+      "slug": "best-mushroom-coffee-alternatives-ryze-everyday-dose-mudwtr-2026",
+      "title": "Best Mushroom Coffee Alternatives 2026 — Ryze vs Everyday Dose vs MUD/WTR (Which Is Cheapest?)",
+      "featuredImage": "/images/mushroom-coffee-comparison-2026.jpg",
+      "date": "2026-07-18"
+    }
+  ],
+  "clean-nutraceuticals-shelf": [
+    {
+      "slug": "ashwagandha-for-women-benefits-best-supplements-2026",
+      "title": "Ashwagandha for Women: Benefits & Best Supplements 2026",
+      "featuredImage": "/images/ashwagandha-women-2026.jpg",
+      "date": "2026-07-02"
+    }
+  ],
+  "derma-botanica-retinol": [
+    {
+      "slug": "gifts-for-her-birthday-valentines-christmas",
+      "title": "Gifts for her: birthday, Valentine's, and Christmas, including Atolea Jewelry",
+      "featuredImage": "",
+      "date": "2026-12-18"
+    }
+  ],
+  "omre-nmn-resveratrol": [
+    {
+      "slug": "best-nad-and-nmn-longevity-supplements-2026",
+      "title": "The Best NAD+ and NMN Supplements of 2026: The Science of Longevity",
+      "featuredImage": "/images/best-nad-supplements-2026.jpg",
+      "date": "2026-07-25"
+    }
+  ],
+  "state-0-gear-deodorizer": [
+    {
+      "slug": "best-supplements-for-workout-recovery-2026",
+      "title": "Best Supplements for Workout Recovery 2026: Fast-Track Muscle Repair",
+      "featuredImage": "/images/best-recovery-supplements-2026.jpg",
+      "date": "2026-07-02"
     }
   ]
 }
