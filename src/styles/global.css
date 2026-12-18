@@ -798,7 +798,8 @@ section > h2 { margin-bottom: 0.5rem; }
 }
 
 .thorne-partner,
-.thorne-dshea {
+.thorne-dshea,
+.benefit-disclaimer {
   font-size: 1rem;
   line-height: 1.55;
   color: var(--color-text);
@@ -809,11 +810,13 @@ section > h2 { margin-bottom: 0.5rem; }
 }
 
 .thorne-partner p,
-.thorne-dshea p {
+.thorne-dshea p,
+.benefit-disclaimer p {
   margin: 0;
 }
 
-.thorne-dshea {
+.thorne-dshea,
+.benefit-disclaimer {
   margin-top: 0.75rem;
 }
 
