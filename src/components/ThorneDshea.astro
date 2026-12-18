@@ -1,0 +1,12 @@
+---
+interface Props {
+  single?: boolean;
+}
+const { single = false } = Astro.props;
+const lead = single
+  ? 'This statement has not been evaluated by the Food and Drug Administration.'
+  : 'These statements have not been evaluated by the Food and Drug Administration.';
+---
+<aside class="thorne-dshea" aria-label="FDA disclaimer">
+  <p>{lead} This product is not intended to diagnose, treat, cure, or prevent any disease.</p>
+</aside>

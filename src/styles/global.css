@@ -797,6 +797,26 @@ section > h2 { margin-bottom: 0.5rem; }
   line-height: 1.6;
 }
 
+.thorne-partner,
+.thorne-dshea {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--color-text);
+  background: var(--color-code-bg);
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--radius-sm);
+  margin: 1rem 0 1.25rem;
+}
+
+.thorne-partner p,
+.thorne-dshea p {
+  margin: 0;
+}
+
+.thorne-dshea {
+  margin-top: 0.75rem;
+}
+
 .section-divider {
   height: 1px;
   background: linear-gradient(to right, transparent, var(--color-border), transparent);

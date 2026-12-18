@@ -106,6 +106,11 @@ function articleLinkLabel(title: string) {
               <div class="card" id={couponAnchor(coupon.brand, coupon.code)} style="display:flex;flex-direction:column;">
                 <span class="card-category">{coupon.category}</span>
                 <h3 class="card-title" style="font-size:1.2rem;margin-bottom:0.25rem;">{coupon.brand}</h3>
+                {coupon.brand === 'Thorne' && (
+                  <p class="thorne-partner" style="margin:0.5rem 0 0.75rem;">
+                    <strong>I've partnered with Thorne and may earn a commission if you shop through my link.</strong> #thornepartner
+                  </p>
+                )}
                 <div style="font-size:1.1rem;font-weight:800;color:var(--color-primary);margin-bottom:0.5rem;">{coupon.discount}</div>
                 {!['Link', 'Code'].includes(coupon.code) && (
                 <div class="coupon-code" onclick={`navigator.clipboard.writeText(${JSON.stringify(coupon.code)});this.textContent='✓ Copied!'`} title="Click to copy">
